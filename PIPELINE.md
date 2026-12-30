@@ -43,3 +43,4 @@ Finished videos go to the app through the `videos` branch. The owner then posts 
 - Videos need TikTok's AI-generated label.
 - The app is in `docs/`. All three GitHub Pages settings work: `main` with `/docs`, `main` with `/ (root)` (the root `index.html` forwards to `docs/`), and GitHub Actions (`.github/workflows/pages.yml`).
 - With a branch setting, every push to `main` starts a new Pages build and cancels one that is still waiting, so push once per batch. Publishing videos (`videos` branch) needs no build.
+- Backup address that needs no build: https://raw.githack.com/Redditfox/born/main/docs/index.html (a third-party service that shows the files from `main`).

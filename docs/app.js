@@ -2,8 +2,10 @@
 const TIMES=[9,13,19],                       // post times, phone's local time
   OPENS=[7,11,17],                           // from this hour on, a post counts for that time
   CHAT='https://claude.ai/code/session_018T5P2sNQqb6L3P7VKyYx3D';
-const $=id=>document.getElementById(id),live=location.hostname.endsWith('github.io'),
-  owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||`${owner}.github.io`,
+const $=id=>document.getElementById(id),dirs=location.pathname.split('/'),
+  hack=location.hostname==='raw.githack.com', // shows files straight from GitHub: /owner/repo/branch/docs/
+  live=hack||location.hostname.endsWith('github.io'),
+  owner=hack?dirs[1]:location.hostname.split('.')[0],repo=hack?dirs[2]:dirs[1]||`${owner}.github.io`,
   FILES=live?`https://raw.githubusercontent.com/${owner}/${repo}/videos/`:'videos/',NAME=live?`${owner}/${repo}`:'this repository';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let queue={videos:[],used:[],ideas:[]},state='loading',posted=store.get('posted',{}),rows=store.get('rows',null),sent=store.get('sent',null),skipped=new Set,file=null,busy=false,last=null;
