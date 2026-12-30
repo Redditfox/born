@@ -12,37 +12,37 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <main>
-  <section aria-labelledby="schedule">
-    <h1 id="schedule">Schedule</h1>
-    <ul id="videos"></ul>
+  <section aria-label="Next video">
+    <div id="video" hidden>
+      <video id="screen" playsinline preload="metadata"></video>
+      <p><span id="about"></span><span id="left"></span></p>
+      <button id="step" class="btn" type="button"></button>
+    </div>
     <p id="empty" hidden></p>
-    <button id="save" class="btn" type="button" hidden></button>
-    <button id="again" class="link" type="button" hidden>Save again</button>
+    <button id="back" class="link" type="button" hidden>Back one step</button>
   </section>
 
-  <section aria-labelledby="create">
-    <h1 id="create">Create new videos</h1>
-    <p id="line"><span id="pick"></span><button id="change" class="link" type="button" aria-controls="edit">Change</button><button id="fresh" class="link" type="button" hidden>New ideas</button></p>
-    <div id="edit" hidden>
-      <ul id="ideas"></ul>
-      <button id="link" class="link" type="button">Use another chat</button>
-      <form id="chat" hidden>
-        <label for="url">Link to your Claude chat</label>
-        <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-        <button class="btn" type="submit">Save chat</button>
-      </form>
-    </div>
+  <section aria-labelledby="make">
+    <h1 id="make">New videos</h1>
+    <ul id="topics"></ul>
+    <input id="own" type="text" placeholder="Your own topic" aria-label="Your own topic" enterkeyhint="done" autocomplete="off">
     <textarea id="manual" readonly hidden aria-label="Prompt to copy"></textarea>
     <a id="go" class="btn" target="_blank" rel="noopener" href="#"></a>
+    <p class="foot"><button id="fresh" class="link" type="button" hidden>New topics</button><button id="link" class="link" type="button">Change chat</button></p>
+    <form id="chat" hidden>
+      <label for="url">Link to your Claude chat</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="btn" type="submit">Save chat</button>
+    </form>
   </section>
   <p id="install" hidden>To install: tap Share, then Add to Home Screen.</p>
 </main>
 <div id="toast" role="status"></div>
 <script src="ideas.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

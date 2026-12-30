@@ -4,7 +4,7 @@
 [hidden]{display:none!important}
 html{background:var(--night);-webkit-text-size-adjust:100%}
 body{font:16px/1.4 -apple-system,system-ui,sans-serif;color:var(--paper);min-height:100dvh}
-main{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 12px);display:grid;gap:44px}
+main{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 12px);display:grid;gap:26px}
 h1{font:400 30px/1.05 Hand,sans-serif}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
@@ -16,28 +16,30 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .btn[aria-busy=true]{background:linear-gradient(90deg,var(--pin) var(--p,0%),#c9ab46 var(--p,0%))}
 .btn.quiet{background:none;color:var(--paper);border-color:var(--sea)}
 
-#videos{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:14px}
-#videos button{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;touch-action:manipulation}
-#videos img{width:54px;height:72px;object-fit:cover;object-position:50% 30%;border-radius:10px;background:var(--sea);display:block}
-.title{font-size:17px;font-weight:600;line-height:1.3}
-.title small{display:block;font-size:15px;font-weight:400;color:var(--dim)}
-.copy{color:var(--pin);font-size:15px;font-weight:600}
-.done .copy{color:var(--dim);font-weight:400}
-#empty{color:var(--dim);margin-top:10px}
+#video{display:grid;gap:14px}
+#screen{display:block;margin:0 auto;height:clamp(340px,calc(100dvh - 330px),620px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--sea)}
+#video p{display:flex;justify-content:space-between;gap:14px;font-size:17px;font-weight:600}
+#left{color:var(--dim);font-weight:400;flex:none}
+#empty{color:var(--dim);font-size:17px}
+#back{margin-top:4px}
 
-#ideas{list-style:none;padding:0;margin:0}
-#ideas li{display:grid;grid-template-columns:1fr 44px;align-items:center;border-bottom:1px solid var(--sea);padding:6px 0}
-#ideas input{width:100%;height:28px;background:none;border:0;padding:0;font-size:17px;font-weight:600;text-overflow:ellipsis;border-radius:4px}
-#ideas input:focus{outline:none}
-#ideas li:focus-within{border-color:var(--pin)}
-#ideas input::placeholder{color:var(--dim);font-weight:400;opacity:1}
-#ideas p{color:var(--dim);font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ideas button{width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}
-#ideas svg{width:22px;height:22px}
-#ideas.sent{opacity:.55}
-#line{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:6px 0 12px}
-#line .link{flex:none}
-#edit{margin:-8px 0 14px}
+#topics{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+#topics li{display:grid;grid-template-columns:1fr 44px;gap:4px;align-items:center}
+.topic{text-align:left;min-width:0;min-height:60px;padding:8px 14px;border-radius:14px;border:2px solid var(--sea);touch-action:manipulation}
+.topic b,.topic small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic b{font-size:17px;font-weight:600;line-height:1.3}
+.topic small{color:var(--dim);font-size:14px}
+.topic[aria-pressed=true]{background:var(--sea);border-color:var(--pin)}
+.topic[aria-pressed=false]{color:var(--dim)}
+.swap{width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}
+.swap svg{width:22px;height:22px}
+#own{width:calc(100% - 48px);min-height:48px;margin-top:8px;padding:0 14px;border-radius:14px;border:2px solid var(--sea);background:none;font-size:17px}
+#own:not(:placeholder-shown){border-color:var(--pin);background:var(--sea)}
+#own::placeholder{color:var(--dim);opacity:1}
+#topics.sent,.sent~#own{opacity:.55}
+#go{margin-top:14px}
+.btn.off{opacity:.5}
+.foot{display:flex;gap:24px;justify-content:center;min-height:44px}
 #chat{display:grid;gap:10px}
 #chat label{font-size:15px;color:var(--dim)}
 #chat input,#manual{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--dim);background:var(--sea);font-size:16px}
