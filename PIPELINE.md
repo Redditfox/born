@@ -1,7 +1,7 @@
 # Born: how to make a batch
 
 The app (`docs/`, GitHub Pages) writes a prompt that lists three places. This file is what to do with it.
-Finished videos go to the app through the `videos` branch. The owner then posts them from their iPhone.
+Finished videos go to the app through the `videos` branch. The owner saves them to their iPhone and schedules them in TikTok Studio for 9:00, 13:00 and 19:00.
 
 ## Steps
 
@@ -16,7 +16,7 @@ Finished videos go to the app through the `videos` branch. The owner then posts 
 5. **Check** what `src/check.py` prints (it runs at the end): fix every line it lists, and look at `out/<id>.check.jpg`. The music should be minor, without drums or vocals.
 6. **Queue and publish**
    ```
-   python3 src/appqueue.py remove <ids the prompt lists as posted>
+   python3 src/appqueue.py remove <ids the prompt lists as saved>
    python3 src/appqueue.py add <id> "Place, Country" "What if you were born in Place, Country? #geography #horror #history #topic #fyp" "<the place exactly as the prompt wrote it>"
    python3 src/appqueue.py ideas "Place, Country|One creepy line, under 45 characters" ...   # three new leads per batch
    bash src/publish.sh push

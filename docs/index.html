@@ -12,42 +12,37 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <main>
-  <section aria-labelledby="when">
-    <h1 id="when" aria-live="polite"></h1>
-    <ol id="slots" aria-label="Today's post times"></ol>
-    <a id="remind" class="link" href="remind.ics">Remind me at these times</a>
-    <article id="card" hidden>
-      <img id="poster" alt="">
-      <div class="body">
-        <h2 id="title"></h2>
-        <p id="left"></p>
-        <button id="post" class="btn" type="button"></button>
-      </div>
-    </article>
+  <section aria-labelledby="schedule">
+    <h1 id="schedule">Schedule</h1>
+    <ul id="videos"></ul>
     <p id="empty" hidden></p>
-    <p id="undo" hidden><span></span> <button class="link" type="button">Undo</button></p>
+    <button id="save" class="btn" type="button" hidden></button>
+    <button id="again" class="link" type="button" hidden>Save again</button>
   </section>
 
   <section aria-labelledby="create">
-    <h2 id="create">Create</h2>
-    <ul id="ideas"></ul>
+    <h1 id="create">Create new videos</h1>
+    <p id="line"><span id="pick"></span><button id="change" class="link" type="button" aria-controls="edit">Change</button><button id="fresh" class="link" type="button" hidden>New ideas</button></p>
+    <div id="edit" hidden>
+      <ul id="ideas"></ul>
+      <button id="link" class="link" type="button">Use another chat</button>
+      <form id="chat" hidden>
+        <label for="url">Link to your Claude chat</label>
+        <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button class="btn" type="submit">Save chat</button>
+      </form>
+    </div>
     <textarea id="manual" readonly hidden aria-label="Prompt to copy"></textarea>
     <a id="go" class="btn" target="_blank" rel="noopener" href="#"></a>
-    <p class="foot"><button id="fresh" class="link" type="button" hidden>Pick three new</button><button id="change" class="link" type="button">Change chat</button></p>
-    <form id="chat" hidden>
-      <label for="url">Link to your Claude chat</label>
-      <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-      <button class="btn" type="submit">Save chat</button>
-    </form>
   </section>
   <p id="install" hidden>To install: tap Share, then Add to Home Screen.</p>
 </main>
 <div id="toast" role="status"></div>
 <script src="ideas.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
