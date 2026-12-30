@@ -1,0 +1,51 @@
+# Publishes docs/ to GitHub Pages. Only does something when
+# Settings > Pages > Source is set to "GitHub Actions".
+name: Publish app
+
+on:
+  workflow_dispatch:
+    inputs:
+      machine:
+        description: Machine to use (try another one if it stays queued)
+        type: choice
+        default: ubuntu-latest
+        options: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+  push:
+    branches: [main]
+    paths: ['docs/**']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-app
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ${{ inputs.machine || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Is Pages set to GitHub Actions?
+        id: mode
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          [ "$mode" = workflow ] || echo "::notice::Nothing published. Set Settings > Pages > Source to GitHub Actions, then run this again."
+      - uses: actions/checkout@v7
+        if: steps.mode.outputs.mode == 'workflow'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.mode.outputs.mode == 'workflow'
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: steps.mode.outputs.mode == 'workflow'
