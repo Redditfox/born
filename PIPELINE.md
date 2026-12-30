@@ -41,3 +41,4 @@ Finished videos go to the app through the `videos` branch. The owner then posts 
 - Keep the country slam (flash, cracks, shake) and the original music. The owner asked for both.
 - The voice (`voice/narrator.wav`) is an original synthetic voice. Keep it the same in every episode.
 - Videos need TikTok's AI-generated label.
+- The app is served by GitHub Pages from `main`, folder `/docs`. Every push to `main` starts a new Pages build and cancels one that is still waiting, so push once per batch. Publishing videos (`videos` branch) needs no build.
