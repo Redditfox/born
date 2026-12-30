@@ -1,9 +1,9 @@
 #!/bin/bash
 # One-time setup in a fresh container. Safe to re-run: skips what is there. ~18 GB in $MODELS (default ~/models).
 set -e; cd "$(dirname "$0")"; export MODELS=${MODELS:-$HOME/models}; mkdir -p "$MODELS"
-npm ci --silent --no-audit --no-fund &
-if [ ! -x "$MODELS/venv/bin/python" ] || ! "$MODELS/venv/bin/python" -c "import voxcpm,diffusers,sherpa_onnx" 2>/dev/null; then
-  python3 -m venv "$MODELS/venv" && "$MODELS/venv/bin/pip" install -q -r requirements.txt && "$MODELS/venv/bin/pip" install -q --no-deps diffusers==0.44.0; fi &
+npm ci --silent --no-audit --no-fund & NP=$!
+if [ ! -x "$MODELS/venv/bin/python" ] || ! "$MODELS/venv/bin/python" -c "import sys,importlib.util as u;sys.exit(not all(u.find_spec(m) for m in ('voxcpm','diffusers','sherpa_onnx','soundfile','scipy')))" 2>/dev/null; then
+  python3 -m venv "$MODELS/venv" && "$MODELS/venv/bin/pip" install -q -r requirements.txt && "$MODELS/venv/bin/pip" install -q --no-deps diffusers==0.44.0; fi & VP=$!
 get(){ # get <hf repo> <folder> <file regex>   (plain curl: the hf downloader's xet host is blocked in this environment)
   curl -sf "https://huggingface.co/api/models/$1?blobs=true" | python3 -c "
 import json,sys,re,os
@@ -16,4 +16,4 @@ get facebook/wav2vec2-base-960h w2v '^(config|preprocessor_config|tokenizer_conf
 get ACE-Music/acestep-v15-xl-turbo-diffusers ace '\.(json|safetensors|txt|pt|jinja)$'
 A=sherpa-onnx-whisper-small.en
 [ -f "$MODELS/$A/small.en-tokens.txt" ] || curl -sSfL "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$A.tar.bz2" | tar xj -C "$MODELS"
-wait; bash src/publish.sh pull; echo "SETUP OK"
+wait $NP; wait $VP; bash src/publish.sh pull; echo "SETUP OK"
