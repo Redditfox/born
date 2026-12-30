@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Born</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Born">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d2742">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <section aria-labelledby="when">
+    <h1 id="when" aria-live="polite"></h1>
+    <ol id="slots" aria-label="Today's post times"></ol>
+    <a id="remind" class="link" href="remind.ics">Remind me at these times</a>
+    <article id="card" hidden>
+      <img id="poster" alt="">
+      <div class="body">
+        <h2 id="title"></h2>
+        <p id="left"></p>
+        <button id="post" class="btn" type="button"></button>
+      </div>
+    </article>
+    <p id="empty" hidden></p>
+    <p id="undo" hidden><span></span> <button class="link" type="button">Undo</button></p>
+  </section>
+
+  <section aria-labelledby="create">
+    <h2 id="create">Create</h2>
+    <ul id="ideas"></ul>
+    <textarea id="manual" readonly hidden aria-label="Prompt to copy"></textarea>
+    <a id="go" class="btn" target="_blank" rel="noopener" href="#"></a>
+    <p class="foot"><button id="fresh" class="link" type="button" hidden>Pick three new</button><button id="change" class="link" type="button">Change chat</button></p>
+    <form id="chat" hidden>
+      <label for="url">Link to your Claude chat</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="btn" type="submit">Save chat</button>
+    </form>
+  </section>
+  <p id="install" hidden>To install: tap Share, then Add to Home Screen.</p>
+</main>
+<div id="toast" role="status"></div>
+<script src="ideas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
