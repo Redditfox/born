@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-time setup in a fresh container. Safe to re-run: skips what is there. ~18 GB in $MODELS (default ~/models).
+# One-time setup in a fresh container. Safe to re-run: skips what is there. ~7 GB in $MODELS (default ~/models). `setup.sh music` also gets the 11 GB music model, only needed to make new tracks.
 set -e; cd "$(dirname "$0")"; export MODELS=${MODELS:-$HOME/models}; mkdir -p "$MODELS"
 npm ci --silent --no-audit --no-fund & NP=$!
 if [ ! -x "$MODELS/venv/bin/python" ] || ! "$MODELS/venv/bin/python" -c "import sys,importlib.util as u;sys.exit(not all(u.find_spec(m) for m in ('voxcpm','diffusers','sherpa_onnx','soundfile','scipy')))" 2>/dev/null; then
@@ -13,7 +13,7 @@ for f in json.load(sys.stdin)['siblings']:
   | xargs -r -P 4 -I{} curl -sSfL --retry 4 -C - --create-dirs -o "$MODELS/$2/{}" "https://huggingface.co/$1/resolve/main/{}"; }
 get openbmb/VoxCPM2 VoxCPM2 '\.(json|safetensors|pth|py)$'
 get facebook/wav2vec2-base-960h w2v '^(config|preprocessor_config|tokenizer_config|vocab)\.json$|^model\.safetensors$'
-get ACE-Music/acestep-v15-xl-turbo-diffusers ace '\.(json|safetensors|txt|pt|jinja)$'
+[ "$1" != music ] || get ACE-Music/acestep-v15-xl-turbo-diffusers ace '\.(json|safetensors|txt|pt|jinja)$'
 A=sherpa-onnx-whisper-small.en
 [ -f "$MODELS/$A/small.en-tokens.txt" ] || curl -sSfL "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$A.tar.bz2" | tar xj -C "$MODELS"
 wait $NP; wait $VP; bash src/publish.sh pull; echo "SETUP OK"

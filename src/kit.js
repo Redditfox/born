@@ -272,4 +272,12 @@ K.bigEye=(o={})=>{const sk=o.skin||K.SK.mid;bg(sk,dk(sk,.35));const cx=540+(o.dx
     const pr=r*.62;g.save();g.beginPath();g.arc(ix,iy,pr,0,TAU);g.clip();g.fillStyle='#070707';g.fillRect(ix-pr,iy-pr,pr*2,pr*2);if(o.refl)at(ix,iy,pr/200,0,o.refl);g.restore();
     line(ell(ix,iy,pr,pr,16).concat([[ix+pr,iy]]),12);dot(ix-r*.42,iy-r*.46,30,'#fff');dot(ix+r*.3,iy+r*.42,13,'#fff');
     g.fillStyle='rgba(8,8,8,.22)';g.fillRect(0,cy-ry-20,W,ry*.34)}})};
+// ================= REUSE ================= while K.swap is set, people of an old episode are drawn as the new cast
+K.swap=null;
+const sub=o=>{const m=K.swap&&o&&o.c&&K.swap.who.get(o.c);if(!m)return o;const r={...o};
+  for(const k of ['hair','hc','sc','pat','age','stub','must','beard','lines','lash','gap'])if(o[k]===m.o[k]){if(m.n[k]===undefined)delete r[k];else r[k]=m.n[k]}
+  if(o.skin===m.o.skin)r.skin=m.n.skin;r.c=m.n.c;return r};
+for(const f of ['close','person'])K[f]=(q=>(x,y,s,o)=>q(x,y,s,sub(o)))(K[f]);
+for(const f of ['face','bust','backHead','sideHead'])K[f]=(q=>o=>q(sub(o)))(K[f]);
+K.armTo=(q=>(x,y,s,a,k,o={})=>{const w=K.swap;if(w)o={...o,skin:w.skin.has(o.skin)?w.skin.get(o.skin):o.skin,sleeve:w.sleeve.get(o.sleeve)||o.sleeve};return q(x,y,s,a,k,o)})(K.armTo);
 module.exports=K;

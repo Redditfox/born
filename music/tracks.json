@@ -1,0 +1,5 @@
+{
+ "box": {"about": "broken antique music box, eerie nostalgia", "key": "D minor", "bpm": 66, "style": "broken antique music box lullaby melody, detuned felt piano, slow low strings, 1920s nostalgia turned eerie"},
+ "piano": {"about": "low felt piano and cello, cold and tense", "key": "C minor", "bpm": 60, "style": "lonely low felt piano repeating a descending minor motif, deep low cello and contrabass drone, cold tense strings swelling slowly, distant muted kalimba, dead silent night"},
+ "cello": {"about": "solo cello and plucked lute, empty and desolate", "key": "E minor", "bpm": 62, "style": "lonely solo cello and plucked long-neck lute motif, slow felt piano, desolate desert emptiness, low string drone"}
+}

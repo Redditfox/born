@@ -3,7 +3,7 @@ const {spawn}=require('child_process');const fs=require('fs');const {createCanva
 const K=require('./kit'),L=require('./lib');const {W,H}=K,FPS=30;
 const V=process.argv[2];const v=require('./'+V);const wf=__dirname+`/../out/${V}.words.json`;
 function timeline(){ // chunk start times: from alignment if available, else estimated
-  const ch=v.shots.map(s=>({text:s[0],fn:s[1],o:s[2]||{}}));let T=[],intro={tC:4.3,tCity:5.0,tGray:5.9},t0=6.7,end;
+  const ch=v.shots.map(s=>({text:s[0],fn:s[1],o:s[2]||s[1].o||{}}));let T=[],intro={tC:4.3,tCity:5.0,tGray:5.9},t0=6.7,end;
   if(fs.existsSync(wf)){const j=JSON.parse(fs.readFileSync(wf));intro=j.intro;T=j.chunks;end=j.end}
   else{let t=t0;for(const c of ch){T.push(t);t+=.22+c.text.replace(/[^a-z0-9]/gi,'').length*.064+(/[.?!]$/.test(c.text)?.28:/,$/.test(c.text)?.12:0)}end=t+.8}
   const sc=[];ch.forEach((c,i)=>{c.t=T[i];if(c.fn)sc.push({fn:c.fn,o:c.o,t:T[i],i});});sc.forEach((s,i)=>s.d=(i+1<sc.length?sc[i+1].t:end)-s.t);return {ch,sc,intro:{...v.meta,...intro},end}}
@@ -21,5 +21,5 @@ if(require.main===module)(async()=>{const c=createCanvas(W,H),g=c.getContext('2d
   if(process.argv[3]==='--sheet'){const dir=process.argv[4],[a,b]=[+(process.argv[5]||0),+(process.argv[6]||999)],cols=9,sc=TL.sc.slice(a,b),tw=250,th=444,S=createCanvas(cols*tw,Math.ceil(sc.length/cols)*th),x=S.getContext('2d');sc.forEach((s,i)=>{frame(g,s.t+s.d*(s.o.at??.6));x.drawImage(c,(i%cols)*tw,Math.floor(i/cols)*th,tw-4,th-4);x.fillStyle='#ff0';x.font='20px sans-serif';x.fillText(a+i,(i%cols)*tw+6,Math.floor(i/cols)*th+22)});fs.writeFileSync(`${dir}/${V}_${a}.jpg`,S.toBuffer('image/jpeg',88));console.log(V,'scenes',TL.sc.length,'dur',TL.end.toFixed(1));return}
   if(process.argv[3]==='--at'){for(const t of process.argv.slice(5)){frame(g,+t);fs.writeFileSync(`${process.argv[4]}/${V}_${t}.jpg`,c.toBuffer('image/jpeg',92))}return}
   const part=+(process.argv[4]||0),parts=+(process.argv[5]||1),N=Math.round(TL.end*FPS),a=Math.floor(N*part/parts),b=Math.floor(N*(part+1)/parts);
-  const ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',FPS,'-i','-','-c:v','libx264','-preset','veryfast','-threads','1','-crf','20','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',process.argv[3]],{stdio:['pipe','inherit','inherit']});
+  const ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',FPS,'-i','-','-c:v','libx264','-preset','veryfast','-threads','1','-crf','26','-maxrate','3800k','-bufsize','9M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',process.argv[3]],{stdio:['pipe','inherit','inherit']});
   for(let i=a;i<b;i++){frame(g,i/FPS);const d=c.data();if(!ff.stdin.write(Buffer.from(d)))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))})();

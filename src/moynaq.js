@@ -21,7 +21,8 @@ const isl=(t,dry,o={})=>{ // top view of island
   for(const [x,y,w,h] of [[400,680,120,70],[560,640,90,110],[680,720,120,60],[440,820,70,90]])box(x,y,w,h,{f:'#5a5a50',lw:7,sh:24});if(o.pit)for(let i=0;i<6;i++){const x=560+(i%3)*84,y=880+Math.floor(i/3)*84;glow(x,y,90,N,.5*o.pit);shape(ell(x,y,28,24,10),{f:mc('#3b3426',N,o.pit),lw:7})}};
 const barrel=(x,y,s,rot,gl=1)=>at(x,y,s,rot,()=>{if(gl)glow(0,0,190,N,.4*gl);shape(pl(-80,-120,80,-120,80,120,-80,120),{f:'#4a5244',lw:10,sh:50,shy:0});for(const q of [-60,50])line([[-82,q],[82,q]],8);shape(ell(0,-120,80,22,12),{f:'#5f6856',lw:8});shape(ell(0,-6,34,34,10),{f:N,lw:6});for(let i=0;i<3;i++){const a=i/3*TAU-1.57;shape(ell(Math.cos(a)*13,-6+Math.sin(a)*13,10,10,7),{f:INK,lw:0})}});
 const storm=(t,c,n=26)=>{for(let i=0;i<n;i++){const y=rnd(i,2)*H,x=((rnd(i,1)*1700+t*(500+rnd(i,3)*600))%1700)-300;line(sm(x,y,x+130,y-20,x+260,y+14,x+420,y-10),6+rnd(i,4)*14,c)}};
-exports.meta={say:{'By 2001,':'By two thousand one,','Vozrozhdeniya Island.':'Voz-rozh-denny-ya Island.','Moynaq.':'Moy-nack.'},music:{style:'lonely solo cello and plucked long-neck lute motif, slow felt piano, desolate desert emptiness, low string drone',bpm:62,key:'E minor'},z:2.1,country:'UZBEKISTAN',city:'Moynaq',geo:'Uzbekistan',lon:59.0,lat:43.8};
+exports.cast={kid:boy,mom,dad,young,you:man,child:girl,boss:gen};exports.props={boat,seaScene,desert,winSea,fish,bonesF,can,isl,barrel,storm};
+exports.meta={say:{'By 2001,':'By two thousand one,','Vozrozhdeniya Island.':'Voz-rozh-denny-ya Island.','Moynaq.':'Moy-nack.'},music:'cello',z:2.1,country:'UZBEKISTAN',city:'Moynaq',geo:'Uzbekistan',lon:59.0,lat:43.8};
 exports.search='Vozrozhdeniya Island';
 exports.shots=[
 ["You're seven,",(t,d,u)=>{room();L.light(850,300,700,'#d9d3a0',.35);close(540,690,2.6,{...boy,open:u<.35?0:1,wide:.7,look:[u>.7?.5:0,0]})}],

@@ -1,46 +1,46 @@
 # Born: how to make a batch
 
-The app (`docs/`, GitHub Pages) writes a prompt that lists three places. This file is what to do with it.
+The app (`docs/`, GitHub Pages) writes a prompt that lists one to four places. This file is what to do with it.
 Finished videos go to the app through the `videos` branch. The owner saves them to their iPhone and schedules them in TikTok Studio for 9:00, 13:00 and 19:00.
+
+**Be fast, and keep the style.** The voice, the music, the people, the scenery and all drawings of earlier episodes are ready to reuse. Do not design anything that already exists. Write all episodes of the batch in one go, look at each one once, fix, make, publish.
 
 ## Steps
 
-1. **Set up** (only in a fresh container): `bash setup.sh`. Needs the hosts `huggingface.co` and `us.aws.cdn.hf.co`. Run it in the background and start step 2 meanwhile.
-   In a container that already has everything, run `bash src/publish.sh pull` to get the current queue.
-2. **Research** each story with web search. Confirm the event, the numbers and the "creepiest part" in good sources. Replace a story that does not hold up, and say so. The family is always fictional, the events are always real. No graphic detail about real, named victims.
-3. **Write and draw** `src/<id>.js` (see below). Look at the contact sheets before going on:
-   `node src/render.js <id> --sheet out/sheets 0 24` (then 24 48, 48 72).
-4. **Make** (in the background): `bash src/make.sh <id1> <id2> <id3>`. Narration, timing, music, render, mix, phone version, checks.
-   It resumes where it stopped. To redo something, delete its output first:
-   a bad voice line: `out/<id>.segs/NN.wav` plus `out/<id>.words.json` and `out/parts/<id>*`; a bad track: `out/mus/<id>_*.wav`, then `SEED=2 bash src/make.sh <id>`; changed drawings: `out/parts/<id>*`.
-5. **Check** what `src/check.py` prints (it runs at the end): fix every line it lists, and look at `out/<id>.check.jpg`. The music should be minor, without drums or vocals.
-6. **Queue and publish**
+1. **Start the setup in the background**, only in a fresh container: `bash setup.sh`. Needs the hosts `huggingface.co` and `us.aws.cdn.hf.co`. If `$MODELS` already has everything, just run `bash src/publish.sh pull`.
+2. **Research** all stories at the same time: one or two web searches each. Every place, number, date and the "creepiest part" needs a good source. Replace a story that does not hold up, and say so. The family is always fictional, the events are always real. No graphic detail about real, named victims. A place without a hook: find its true, creepy story. "Claude's pick": choose a place that is not in `used` in `out/app/queue.json`.
+3. **Write** every `src/<id>.js` in one go. Use `src/picher.js` as the template and `LIBRARY.md` for what exists. Most shots are one short call. Draw something new only for the 5 to 10 shots that make this story special.
+   Look at it once: `node src/render.js <id> --sheet out/sheets` makes `out/sheets/<id>_0.jpg` in seconds. Fix what is wrong.
+4. **Make** (in the background): `MODELS=... bash src/make.sh <id1> <id2> ...` records the voice, times it, renders, mixes and checks. It resumes where it stopped.
+   To redo a step, delete its output first: a bad voice line: `out/<id>.segs/NN.wav`, `out/<id>.words.json`, `out/parts/<id>*`, then `SEED=6 bash src/make.sh <id>`; changed drawings: `out/parts/<id>*`.
+5. **Check** what it prints at the end: fix every line it lists (a name that is only spelled differently is fine), and look at `out/<id>.check.jpg`.
+6. **Publish**
    ```
    python3 src/appqueue.py remove <ids the prompt lists as saved>
    python3 src/appqueue.py add <id> "Place, Country" "What if you were born in Place, Country? #geography #horror #history #topic #fyp" "<the place exactly as the prompt wrote it>"
-   python3 src/appqueue.py ideas "Place, Country|One creepy line, under 45 characters" ...   # three new leads per batch
+   python3 src/appqueue.py ideas "New place, Country|short hook" ...     (as many new ideas as were used, only places that are not in the queue file's `used` list)
    bash src/publish.sh push
    ```
-7. Commit the new `src/<id>.js` files to `main` and push. Tell the owner what was replaced and list the sources.
+7. Commit the new `src/<id>.js` files and any new files in `voice/lines` to `main` and push. Tell the owner in a few lines that the videos are in the app, what was replaced, and the sources.
 
 ## The format
 
-- 72 to 75 seconds, 64 to 74 shots, about 2 to 4 words per caption, one cut per caption.
+- 70 to 80 seconds, 64 to 74 shots, 200 to 220 spoken words, about 2 to 4 words per caption, one cut per caption.
 - Second person, present tense, short plain sentences. A child's daily life first, one wrong detail early.
 - Skeleton: "You're eight, and your mom asks you to..." / daily life / the wrong thing / "Because this isn't X. It's Y." / "Years go by. You think it's over, but that was only the beginning." / "You're forty, and your son/daughter..." mirrors the opening / "And the creepiest part?" / one true, checkable fact / "See for yourself. Search <2 to 4 words that really bring it up>."
-- Neon green (`L.N`) only for the danger. Everything else stays gray, olive and brown.
-- `src/ottawa.js`, `src/nyos.js` and `src/moynaq.js` are the reference. Read one fully before writing a new one. Copy its helpers.
+- Neon green (`L.N`, `gl`) only for the danger. Everything else stays gray, olive and brown.
+- Keep these lines word for word, their recordings are reused: "Years go by. You think it's over, but that was only the beginning." and "And the creepiest part?" (`years(...)` and `search(...)` in the library write the fixed captions).
 
-`exports.meta` holds: `country` (capitals), `city`, `geo` (name in world-atlas), `lon`, `lat`, `z` (2.1 for small countries, leave out for big ones), `say` (spoken respellings, keyed by the full caption chunk), `music` (`style`, `bpm`, `key` such as `'D minor'`).
-`exports.shots` is a list of `[caption, (t,d,u)=>{draw}, opts]`: `t` seconds into the shot, `d` its length, `u` 0 to 1. `src/kit.js` has people, faces, hands and shapes. `src/lib.js` has scenery, props, the phone screen, the calendar and the globe.
+`exports.meta` holds: `country` (capitals), `city`, `geo` (name in world-atlas), `lon`, `lat`, `z` (2.1 for small countries, leave out for big ones), `say` (spoken respellings, keyed by the full caption chunk: years and hard names), `music` (`'box'`, `'piano'` or `'cello'`, see `music/tracks.json`; take turns).
+`exports.shots` is a list of `[caption, (t,d,u)=>{draw}, opts]`: `t` seconds into the shot, `d` its length, `u` 0 to 1.
 
 ## Good to know
 
-- Only one voice or music model fits in 16 GB of memory. `make.sh` already runs them one after another. Do not start a second one.
+- The voice model is loaded once and shared by four workers. Do not start a second `make.sh`, it would run out of memory.
 - Do not add rain, hiss or noise layers to the sound. The owner asked for them to be removed.
 - Keep the country slam (flash, cracks, shake) and the original music. The owner asked for both.
 - The voice (`voice/narrator.wav`) is an original synthetic voice. Keep it the same in every episode.
+- New music only if the owner asks: `src/music.py`.
 - Videos need TikTok's AI-generated label.
-- The app is in `docs/`. All three GitHub Pages settings work: `main` with `/docs`, `main` with `/ (root)` (the root `index.html` forwards to `docs/`), and GitHub Actions (`.github/workflows/pages.yml`).
-- With a branch setting, every push to `main` starts a new Pages build and cancels one that is still waiting, so push once per batch. Publishing videos (`videos` branch) needs no build.
+- The app is in `docs/`. GitHub Pages publishes it with GitHub Actions (`.github/workflows/pages.yml`) when `docs/` changes. Publishing videos (`videos` branch) needs no build.
 - Backup address that needs no build: https://raw.githack.com/Redditfox/born/main/docs/index.html (a third-party service that shows the files from `main`).
