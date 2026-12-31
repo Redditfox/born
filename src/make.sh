@@ -1,10 +1,10 @@
 #!/bin/bash
 # bash src/make.sh <video>... : episode files -> finished, checked videos in out/app. Resumable: delete an output to redo that step.
 # Run it in the background. Prints the time after each step.
-set -e; cd "$(dirname "$0")/.."; export MODELS=${MODELS:-$HOME/models} PY="${MODELS:-$HOME/models}/venv/bin/python"; mkdir -p out/parts out/app
+set -eo pipefail; trap 'echo "MAKE FAILED at line $LINENO"' ERR; cd "$(dirname "$0")/.."; export MODELS=${MODELS:-$HOME/models} PY="${MODELS:-$HOME/models}/venv/bin/python"; mkdir -p out/parts out/app
 s0=$SECONDS; say(){ echo "[$((SECONDS-s0))s] $*"; }
 for v in "$@"; do node src/texts.js $v > out/$v.txt.json; done
-$PY -u src/narrate.py voice/narrator.wav "$MODELS/VoxCPM2" 4 "$@" 2>/dev/null | grep --line-buffered SEG
+$PY -u src/narrate.py voice/narrator.wav "$MODELS/VoxCPM2" 4 "$@" 2>/dev/null | { grep --line-buffered SEG || true; }
 say VOICE DONE
 printf '%s\n' "$@" | xargs -P 2 -I{} bash -c '[ -f out/{}.words.json ] || $PY src/align.py {} "$MODELS/w2v" 2>/dev/null | tail -1'
 say TIMED
