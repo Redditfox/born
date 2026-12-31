@@ -1,6 +1,6 @@
 const K=require('./kit'),L=require('./lib'),{cast,lib}=require('./scenes');
 const {at,shape,line,pl,sm,box,fill,dot,bg,glow,ell,tube,rnd,mix,cl,mc,out,person,close,armTo,R,W,H,INK,TAU}=K,N=L.N;
-const C=cast({ward:0,son:1,kid:{hair:'bob',c:{f:'#7a6a44'}},child:{hair:'bob',c:{f:'#46543f'}},young:{c:{f:'#5a4a34'}},mom:{hair:'scarf',sc:'#b9b18a',pat:'#8a8468',c:{f:'#4a4a5c',apron:'#a9a58c'}},dad:{hair:'crop',c:{f:'#5a4a34'}},you:{hair:'short',beard:0,c:{f:'#4b3f34'}},boss:{hair:'skull',sc:'#1c1b18',must:0,c:{f:'#23221f',col:'#b9b8a4'}},sib:{c:{f:'#6b3530'}}});
+const C=cast({ward:0,son:1,kid:{hair:'bob',c:{f:'#7a6a44'}},child:{hair:'bob',c:{f:'#46543f'}},young:{c:{f:'#5a4a34'}},mom:{hair:'scarf',sc:'#b9b18a',pat:'#8a8468',c:{f:'#4a4a5c',apron:'#a9a58c'}},dad:{hair:'crop',c:{f:'#5a4a34'}},you:{hair:'short',beard:0,c:{f:'#4b3f34'}},boss:{hair:'bob',hc:'#a9a592',must:1,c:{f:'#23221f',col:'#b9b8a4'}},sib:{c:{f:'#6b3530'}}});
 const {face,asks,two,group,stand,back,hold,walk,thing,place,many,number,search,years,use,TH,BG}=lib(C),{kid,mom,dad,you,child,sib,boss,gran}=C;
 const lady={age:'adult',hair:'wave',hc:'#4a3426',c:{f:'#7a2f2a'}};
 const old=(t,o={})=>{o.night?(bg('#141d24','#28342f'),L.stars(60,600),L.moon(850,240,64)):(bg(o.s1||'#7f8a72',o.s2||'#c3b98c'),o.sun!==0&&L.sun(840,250,74,t),L.cloud(260,260,.8,'#c4c8b2'));

@@ -20,7 +20,7 @@ exports.shots=[
 ["The desert",t=>{BG.desert(t);blow(t,14)}],
 ["wants to come in.",door(u=>.2+u*.5,u=>mix(1750,1480,u))],
 ["There are no trees here.",place('desert',{who:kid})],
-["There's no water.",thing('bucket',{bg:'desert',s:1.1,y:980})],
+["There's no water.",thing((t,u)=>{TH.bucket();shape(ell(0,-130,200,46,16),{f:'#1b1e1c',lw:10});for(let i=0;i<12;i++)dot(-120+rnd(i,1)*240,-150+rnd(i,2)*40,6,SA)},{bg:'desert',s:1.1,y:980})],
 ["But there are diamonds.",thing((t,u)=>gem(1.5),{bg:'dark',s:1.2,grow:1}),{shake:8}],
 ["People picked them up",t=>{BG.desert(t);for(let i=0;i<4;i++)person(170+i*250,1440+(i%2)*130,620,{...[worker,dad,worker,sib][i],look:[0,.9],tilt:.1,pose:{armR:[.5+Math.sin(t*5+i)*.25,.2],armL:[-.35,-.1],hy:14}});for(let i=0;i<9;i++)at(120+rnd(i,1)*860,1480+rnd(i,2)*330,.16,0,()=>gem(1))}],
 ["with their bare hands.",(t,d,u)=>{BG.ground();armTo(540,1010,2.6,0,'cup',{skin:worker.skin,sleeve:worker.c.f});for(let i=0;i<5;i++)at(400+i*70,880-(i%2)*46,.34,rnd(i)-.5,()=>gem(1))}],
