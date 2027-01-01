@@ -1,6 +1,5 @@
 'use strict';
-const TIME='0:00',                           // one video a day at this time (German time), shown next to its name
-  CHAT='https://claude.ai/code/session_018T5P2sNQqb6L3P7VKyYx3D';
+const  CHAT='https://claude.ai/code/session_018T5P2sNQqb6L3P7VKyYx3D';
 const $=id=>document.getElementById(id),dirs=location.pathname.split('/'),
   hack=location.hostname==='raw.githack.com', // shows files straight from GitHub: /owner/repo/branch/docs/
   live=hack||location.hostname.endsWith('github.io'),
@@ -18,7 +17,7 @@ function drawVideo(){
     $('empty').textContent={loading:'Loading…',error:'Couldn’t load your videos. Check your connection, then reopen the app.',ready:queue.videos.length?'All done. Make new videos below.':'No videos waiting. Make new ones below.'}[state];return}
   const s=$('screen'),f=files[v.id],key=v.id+!!f;
   if(shown!==key){shown=key;s.poster=FILES+v.poster;s.setAttribute('aria-label',v.title);s.controls=!!f;if(s.src)URL.revokeObjectURL(s.src);if(f)s.src=URL.createObjectURL(f);else{s.removeAttribute('src');s.load()}}
-  $('about').textContent=`${v.title}, ${TIME}`;$('left').textContent=left>1?`${left-1} more`:'';
+  $('about').textContent=`${v.title}${v.at?`, ${v.at}`:''}`;$('left').textContent=left>1?`${left-1} more`:'';
   if(!busy)b.textContent=posted[v.id]?'Copy caption':f?'Save to Photos':'Save video';
 }
 $('screen').onerror=()=>{ // can't play: try once with a rebuilt file, otherwise show the still picture. Saving works either way

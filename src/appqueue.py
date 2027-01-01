@@ -7,6 +7,7 @@ if c=='add':
     f=f'{R}/out/app/{a[0]}.mp4';mb=round(os.path.getsize(f)/1e6);assert mb<95,'GitHub rejects files over 100 MB'
     assert os.path.exists(f'{R}/out/app/{a[0]}.jpg')
     v={'id':a[0],'title':a[1],'caption':a[2],'file':a[0]+'.mp4','poster':a[0]+'.jpg','mb':mb}
+    L=[x for x in q['videos'] if x['id']!=a[0]];v['at']='12 AM' if L and L[-1].get('at')=='7 PM' else '7 PM' # two a day, taking turns
     q['videos']=[x for x in q['videos'] if x['id']!=a[0]]+[v];q['used']+=[u for u in {a[1],a[3] if len(a)>3 else a[1]} if u not in q['used']]
 elif c=='remove':
     q['videos']=[x for x in q['videos'] if x['id'] not in a]

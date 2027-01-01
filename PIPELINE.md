@@ -1,7 +1,7 @@
 # Born: how to make a batch
 
 The app (`docs/`, GitHub Pages) writes a prompt that lists one to four places. This file is what to do with it.
-Finished videos go to the app through the `videos` branch. The owner saves them to their iPhone and schedules them in TikTok Studio at one a day, 0:00 German time.
+Finished videos go to the app through the `videos` branch. The owner saves them to their iPhone and schedules them in TikTok Studio at two a day, 7 PM and 12 AM German time (`at` in `out/app/queue.json`, `appqueue.py add` alternates it).
 
 **Be fast, and keep the style.** The voice, the music, the people, the scenery and all drawings of earlier episodes are ready to reuse. Do not design anything that already exists. Write all episodes of the batch in one go, look at each one once, fix, make, publish.
 
