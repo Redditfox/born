@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id),dirs=location.pathname.split('/'),
   owner=hack?dirs[1]:location.hostname.split('.')[0],repo=hack?dirs[2]:dirs[1]||`${owner}.github.io`,
   FILES=live?`https://raw.githubusercontent.com/${owner}/${repo}/videos/`:'videos/',NAME=live?`${owner}/${repo}`:'this repository';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let queue={videos:[],used:[],ideas:[]},state='loading',posted=store.get('posted',{}),rows=store.get('rows',null),sent=store.get('sent',null),copied=store.get('copied',{}),off=new Set(store.get('off',[])),own=store.get('own',''),skipped=new Set,files={},busy=false,shown='';
+let queue={videos:[],used:[],ideas:[]},state='loading',posted=store.get('posted',{}),rows=store.get('rows',null),sent=store.get('sent',null),copied=store.get('copied',{}),off=new Set(store.get('off',[])),own=store.get('own',''),skipped=new Set,files={},bytes={},retried='',busy=false,shown='';
 
 /* ---------- the video ---------- */
 const done=v=>posted[v.id]&&copied[v.id],current=()=>queue.videos.find(v=>!done(v));
@@ -23,11 +23,17 @@ function drawVideo(){
   $('about').textContent=`${v.title}, ${clock(slot())}`;$('left').textContent=left>1?`${left-1} more`:'';
   if(!busy)b.textContent=posted[v.id]?'Copy caption':f?'Save to Photos':'Save video';
 }
+$('screen').onerror=()=>{ // can't play: try once with a rebuilt file, otherwise show the still picture. Saving works either way
+  const s=$('screen'),v=current();if(!s.getAttribute('src'))return;
+  if(v&&bytes[v.id]&&retried!==v.id){retried=v.id;build(v.id);shown='';return drawVideo()}
+  URL.revokeObjectURL(s.src);s.removeAttribute('src');s.controls=false;s.load()};
 async function fetchVideo(v,show){
   const r=await fetch(FILES+v.file);if(!r.ok)throw Error(r.status);
   const total=+r.headers.get('content-length')||v.mb*1e6,parts=[];let n=0;
   for(const rd=r.body.getReader();;){const {done:end,value}=await rd.read();if(end)break;parts.push(value);n+=value.length;if(show)$('step').style.setProperty('--p',Math.min(100,n/total*100)+'%')}
-  files[v.id]=new File(parts,`${v.id}.mp4`,{type:'video/mp4'})}
+  bytes[v.id]=parts;build(v.id)}
+// iOS can drop a file's contents while another app is open, so the raw bytes stay here and the file is rebuilt from them
+const build=id=>files[id]=new File(bytes[id],`${id}.mp4`,{type:'video/mp4'});
 const loads={};
 const loadVideo=v=>loads[v.id]??=fetchVideo(v,true).finally(()=>delete loads[v.id]);
 async function saveVideo(v){
@@ -45,7 +51,7 @@ async function saveVideo(v){
 }
 $('step').onclick=()=>{
   const v=current();if(!v||busy)return;if(!posted[v.id])return saveVideo(v);
-  copy(v.caption);copied[v.id]=1;store.set('copied',copied);delete files[v.id];toast('Caption copied');drawVideo();
+  copy(v.caption);copied[v.id]=1;store.set('copied',copied);delete files[v.id];delete bytes[v.id];toast('Caption copied');drawVideo();
   const n=current();if(n&&!files[n.id])loadVideo(n).then(drawVideo,()=>{}); // you're saving videos, so have the next one ready
 };
 $('back').onclick=()=>{const [map,name,id]=lastStep();delete map[id];store.set(name,map);drawVideo()};
@@ -111,5 +117,5 @@ async function load(){
   drawTopics();drawVideo();
 }
 drawVideo();load();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if($('screen').paused){for(const id in bytes)build(id);retried='';shown=''}load()});
 if(!navigator.standalone&&/iPhone/.test(navigator.userAgent))$('install').hidden=false;
