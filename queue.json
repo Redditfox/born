@@ -1,0 +1,149 @@
+{
+ "videos": [
+  {
+   "id": "eyam",
+   "title": "Eyam, England",
+   "caption": "What if you were born in Eyam, England? #geography #horror #history #plague #fyp",
+   "file": "eyam.mp4",
+   "poster": "eyam.jpg",
+   "mb": 21,
+   "at": "12 AM"
+  },
+  {
+   "id": "nagoro",
+   "title": "Nagoro, Japan",
+   "caption": "What if you were born in Nagoro, Japan? #geography #horror #history #japan #fyp",
+   "file": "nagoro.mp4",
+   "poster": "nagoro.jpg",
+   "mb": 20,
+   "at": "7 PM"
+  },
+  {
+   "id": "lovecanal",
+   "title": "Love Canal, New York, USA",
+   "caption": "What if you were born in Love Canal, New York, USA? #geography #horror #history #lovecanal #fyp",
+   "file": "lovecanal.mp4",
+   "poster": "lovecanal.jpg",
+   "mb": 23,
+   "at": "12 AM"
+  },
+  {
+   "id": "hamelin",
+   "title": "Hamelin, Germany",
+   "caption": "What if you were born in Hamelin, Germany? #geography #horror #history #piedpiper #fyp",
+   "file": "hamelin.mp4",
+   "poster": "hamelin.jpg",
+   "mb": 20,
+   "at": "7 PM"
+  },
+  {
+   "id": "boston",
+   "title": "Boston, Massachusetts, USA",
+   "caption": "What if you were born in Boston, Massachusetts, USA? #geography #horror #history #boston #fyp",
+   "file": "boston.mp4",
+   "poster": "boston.jpg",
+   "mb": 21,
+   "at": "12 AM"
+  },
+  {
+   "id": "paris",
+   "title": "Paris, France",
+   "caption": "What if you were born in Paris, France? #geography #horror #history #paris #fyp",
+   "file": "paris.mp4",
+   "poster": "paris.jpg",
+   "mb": 21,
+   "at": "7 PM"
+  },
+  {
+   "id": "karachay",
+   "title": "Lake Karachay, Russia",
+   "caption": "What if you were born in Lake Karachay, Russia? #geography #horror #history #russia #fyp",
+   "file": "karachay.mp4",
+   "poster": "karachay.jpg",
+   "mb": 21,
+   "at": "12 AM"
+  },
+  {
+   "id": "london",
+   "title": "London, England",
+   "caption": "What if you were born in London, England? #geography #horror #history #london #fyp",
+   "file": "london.mp4",
+   "poster": "london.jpg",
+   "mb": 21,
+   "at": "7 PM"
+  },
+  {
+   "id": "salem",
+   "title": "Salem, Massachusetts, USA",
+   "caption": "What if you were born in Salem, Massachusetts, USA? #geography #horror #history #salem #fyp",
+   "file": "salem.mp4",
+   "poster": "salem.jpg",
+   "mb": 20,
+   "at": "12 AM"
+  },
+  {
+   "id": "mexico",
+   "title": "Mexico City, Mexico",
+   "caption": "What if you were born in Mexico City, Mexico? #geography #horror #history #mexico #fyp",
+   "file": "mexico.mp4",
+   "poster": "mexico.jpg",
+   "mb": 20,
+   "at": "7 PM"
+  },
+  {
+   "id": "pozzuoli",
+   "title": "Pozzuoli, Italy",
+   "caption": "What if you were born in Pozzuoli, Italy? #geography #horror #history #volcano #fyp",
+   "file": "pozzuoli.mp4",
+   "poster": "pozzuoli.jpg",
+   "mb": 19,
+   "at": "12 AM"
+  }
+ ],
+ "used": [
+  "Ottawa, Illinois, USA",
+  "Ottawa, USA",
+  "Nyos, Cameroon",
+  "Moynaq, Uzbekistan",
+  "Kalachi, Kazakhstan",
+  "Strasbourg, France",
+  "Kolmanskop, Namibia",
+  "Eyam, England",
+  "Love Canal, New York, USA",
+  "Lake Karachay, Russia",
+  "Nagoro, Japan",
+  "Hamelin, Germany",
+  "Boston, Massachusetts, USA",
+  "Paris, France",
+  "London, England",
+  "Salem, Massachusetts, USA",
+  "Mexico City, Mexico",
+  "Pozzuoli, Italy"
+ ],
+ "ideas": [
+  [
+   "Villa Epecuén, Argentina",
+   "A lake drowned the town, then gave it back"
+  ],
+  [
+   "Coober Pedy, Australia",
+   "The whole town lives underground"
+  ],
+  [
+   "Dhanushkodi, India",
+   "One night, the sea took the town and the train"
+  ],
+  [
+   "Edinburgh, Scotland",
+   "There's a street buried under the street"
+  ],
+  [
+   "Halifax, Canada",
+   "1917: a burning ship drifts into the harbor"
+  ],
+  [
+   "Centralia, Pennsylvania, USA",
+   "The ground under the town is on fire"
+  ]
+ ]
+}
