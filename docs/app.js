@@ -1,5 +1,5 @@
 'use strict';
-const  CHAT='https://claude.ai/code/session_018T5P2sNQqb6L3P7VKyYx3D';
+const CHAT='https://claude.ai/code/session_018T5P2sNQqb6L3P7VKyYx3D';
 const $=id=>document.getElementById(id),dirs=location.pathname.split('/'),
   hack=location.hostname==='raw.githack.com', // shows files straight from GitHub: /owner/repo/branch/docs/
   live=hack||location.hostname.endsWith('github.io'),
