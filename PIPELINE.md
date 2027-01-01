@@ -33,6 +33,7 @@ Finished videos go to the app through the `videos` branch. The owner saves them 
 
 `exports.meta` holds: `country` (capitals), `city`, `geo` (name in world-atlas), `lon`, `lat`, `z` (2.1 for small countries, leave out for big ones), `say` (spoken respellings, keyed by the full caption chunk: years and hard names), `music` (`'box'`, `'piano'` or `'cello'`, see `music/tracks.json`; take turns).
 `exports.shots` is a list of `[caption, (t,d,u)=>{draw}, opts]`: `t` seconds into the shot, `d` its length, `u` 0 to 1.
+`exports.hook` (always add it, see `src/salem.js`) is a list of 1 or 2 shots in the same format, spoken before the globe: the scariest true fact of the story, 8 to 10 words. The globe is then only about 1 second and the story starts after about 5 seconds. `meta.cover` is two short lines for the cover picture (the first 3 frames of the video), `meta.ci` picks which hook shot is behind it (default 0). Without `hook` the old long globe opening is made.
 
 ## Good to know
 
