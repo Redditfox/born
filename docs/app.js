@@ -1,5 +1,5 @@
 'use strict';
-const TIMES=[9,13,19],                       // when to schedule each video, phone's local time
+const TIME='0:00',                           // one video a day at this time (German time), shown next to its name
   CHAT='https://claude.ai/code/session_018T5P2sNQqb6L3P7VKyYx3D';
 const $=id=>document.getElementById(id),dirs=location.pathname.split('/'),
   hack=location.hostname==='raw.githack.com', // shows files straight from GitHub: /owner/repo/branch/docs/
@@ -11,8 +11,6 @@ let queue={videos:[],used:[],ideas:[]},state='loading',posted=store.get('posted'
 
 /* ---------- the video ---------- */
 const done=v=>posted[v.id]&&copied[v.id],current=()=>queue.videos.find(v=>!done(v));
-const clock=h=>{const d=new Date;d.setHours(h,0,0,0);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ')};
-const slot=()=>TIMES[Object.keys(posted).filter(id=>copied[id]).length%3]; // the three times take turns
 const lastStep=()=>{const v=current();if(v&&posted[v.id])return [posted,'posted',v.id];const p=queue.videos.filter(done).at(-1);return p&&[copied,'copied',p.id]};
 function drawVideo(){
   const v=current(),b=$('step'),left=queue.videos.filter(x=>!done(x)).length;$('video').hidden=!v;$('empty').hidden=!!v;$('back').hidden=!lastStep()||busy;
@@ -20,7 +18,7 @@ function drawVideo(){
     $('empty').textContent={loading:'Loading…',error:'Couldn’t load your videos. Check your connection, then reopen the app.',ready:queue.videos.length?'All done. Make new videos below.':'No videos waiting. Make new ones below.'}[state];return}
   const s=$('screen'),f=files[v.id],key=v.id+!!f;
   if(shown!==key){shown=key;s.poster=FILES+v.poster;s.setAttribute('aria-label',v.title);s.controls=!!f;if(s.src)URL.revokeObjectURL(s.src);if(f)s.src=URL.createObjectURL(f);else{s.removeAttribute('src');s.load()}}
-  $('about').textContent=`${v.title}, ${clock(slot())}`;$('left').textContent=left>1?`${left-1} more`:'';
+  $('about').textContent=`${v.title}, ${TIME}`;$('left').textContent=left>1?`${left-1} more`:'';
   if(!busy)b.textContent=posted[v.id]?'Copy caption':f?'Save to Photos':'Save video';
 }
 $('screen').onerror=()=>{ // can't play: try once with a rebuilt file, otherwise show the still picture. Saving works either way
