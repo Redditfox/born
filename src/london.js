@@ -15,7 +15,7 @@ const feet=(a)=>(t,d,u)=>{bg('#5b574a','#33301f');for(let i=0;i<30;i++)line([[rn
 const coffin=()=>{shape(pl(-130,-400,130,-400,220,-170,130,420,-130,420,-220,-170),{f:'#6b4a30',lw:16,sh:90});line([[0,-290],[0,40]],20,'#c9b26a');line([[-80,-190],[80,-190]],20,'#c9b26a')};
 const stacks=(o={})=>(t,d,u)=>{city()(t);for(let i=0;i<5;i++)L.puffs(60+i*240,470+(i%2)*120,150,260+u*120,4,t+i,'#4b4a40',{r:.8})};
 exports.cast=C;exports.props={fog,hearth,bus,cinema,wallwalk,feet,coffin,stacks};
-exports.meta={country:'ENGLAND',city:'London',geo:'United Kingdom',z:2.1,lon:-.12,lat:51.5,music:'cello',say:{"It's December 1952,":"It's December, nineteen fifty-two,",'London smog 1952.':'London smog, nineteen fifty-two.'}};
+exports.meta={cover:['This fog','killed thousands'],country:'ENGLAND',city:'London',geo:'United Kingdom',z:2.1,lon:-.12,lat:51.5,music:'cello',say:{"It's December 1952,":"It's December, nineteen fifty-two,",'London smog 1952.':'London smog, nineteen fifty-two.'}};
 exports.shots=[
 ["You're eight,",face(kid,{bg:'room'})],
 ["and your mom asks you",asks(mom,kid)],
@@ -67,4 +67,8 @@ exports.shots=[
 ["twelve thousand.",number('12,000',{c:'#e0cf7a'}),{shake:14}],
 ["From five days of fog.",F(city({lit:1}),.85)],
 ...search('London smog 1952'),
+];
+exports.hook=[
+["This fog killed thousands,",F((t,d,u)=>{cityB(t,{s1:'#3a3a2c',s2:'#6b6136',lit:1});person(540,1640,900,{...kid,wide:1,mouth:'o'})},.62),{z0:1.05,z1:1.25,cy:1000,shake:16}],
+["and nobody noticed.",F(many('grave',16,{bg:'dusk',s:.34}),.55),{z0:1,z1:1.15,shake:10}],
 ];

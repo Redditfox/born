@@ -40,8 +40,9 @@ def rise(n):
 def paper():n=int(.13*SR);return filt(noise(n),'bandpass',[700,5200])*env(n,.004,.035)
 tC=intro['tC']  # globe spin: ticks slow down as countries pass under the pin
 u=0
-for k in range(1,60):
-    e=k/60;tt=(1-(1-e)**(1/2.6))*(tC-.12);add(tick(1500+260*(k%3)),tt,.20+.16*k/60,.3*(-1)**k);add(boom(150,.03,.12),tt,.05+.12*k/60)
+g0=intro.get('g0',0);NT=18 if g0 else 60
+for k in range(1,NT):
+    e=k/NT;tt=g0+(1-(1-e)**(1/2.6))*(tC-g0-.12);add(tick(1500+260*(k%3)),tt,.20+.16*k/NT,.3*(-1)**k);add(boom(150,.03,.12),tt,.05+.12*k/NT)
 # reveal: riser + heartbeat -> silence -> slam (sub drop, braam, metal, low piano cluster) -> city hit
 def riser(n):
     n=int(n*SR);t=np.arange(n)/SR;u=t/t[-1];f=70*2**(u**1.6*2.6);ph=2*np.pi*np.cumsum(f)/SR;return (np.sin(ph)+.5*np.sin(1.498*ph)+.35*np.sin(2.01*ph)+.25*np.sin(3.02*ph))*u**2.2*(1-.45*np.sin(2*np.pi*(5+9*u)*t)**2)
@@ -56,11 +57,14 @@ def metal(n=2.2):
 def piano(f,n=2.8):
     n=int(n*SR);t=np.arange(n)/SR;return sum(np.sin(2*np.pi*f*h*np.sqrt(1+.0006*h*h)*t)/h**1.1*np.exp(-t*(.7+.35*h)) for h in range(1,14))*np.minimum(1,t/.003)
 tg=intro['tGray']
-add(riser(1.5),tC-1.57,.20)
-for k,tt in enumerate((tC-1.3,tC-1.08,tC-.62,tC-.42)): add(boom(48,.14,.5),tt,.34)
+add(riser(1. if g0 else 1.5),tC-(1.07 if g0 else 1.57),.20)
+for k,tt in enumerate((tC-.62,tC-.42) if g0 else (tC-1.3,tC-1.08,tC-.62,tC-.42)): add(boom(48,.14,.5),tt,.34)
 mix*=np.interp(T,[tC-.075,tC-.065,tC-.004,tC],[1,0,0,1])[:,None] # breath of silence
 add(boom(38,1.3,3.2),tC,1.15);add(boom(64,.35,1.2),tC,.7);add(braam(root),tC,.30);add(braam(root*1.498),tC+.004,.13);add(metal(),tC,.035,.3)
 for f in(root*2,root*2*1.0595,root*3,root*4.24): add(piano(f),tC,.085,-.3)
+if g0: # hit on the very first frame, under the hook line
+    add(boom(40,1.1,2.8),0,.9);add(piano(root*2),0,.10,-.3);add(piano(root*2*1.0595),0,.08,.3);add(metal(),0,.02)
+    for h in intro['hook'][1:]: add(boom(44,.8,2.2),h,.4)
 crack=np.zeros(int(.5*SR))
 for k in range(16): c=int((k/16)**1.7*.4*SR);b=noise(int(.014*SR))*env(int(.014*SR),.0003,.0025);crack[c:c+len(b)]+=b*(1-k/20)
 add(filt(crack,'highpass',500),tC+.01,.30)
@@ -102,6 +106,9 @@ if os.path.exists(mf):
     le=np.sqrt(1e-12+uf((m**2).mean(1),SR*3,mode='nearest'));m*=(np.maximum(le,.25*np.percentile(le,90))/np.percentile(le,90))[:,None]**-.6 # even out quiet passages
     s0=int(tg*SR);k=min(len(m),N-s0);mus[s0:s0+k]=m[:k]/np.sqrt((m[:k]**2).mean())*MUS
     g=np.interp(T,[tg,tg+1.6,end-1.0,end],[0,1,1,0])
+    if g0: # music from its middle under the hook
+        h=min(int((g0+.5)*SR),len(m)-20*SR);mus[:h]+=m[20*SR:20*SR+h]/np.sqrt((m[:k]**2).mean())*MUS*np.interp(np.arange(h)/SR,[0,.05,g0,g0+.5],[0,1,1,0])[:,None]
+        g=np.maximum(g,(T<g0+.5)*1.)
     for w,c in zip(words,J['chunks']):
         if 'creepiest' in w: g*=np.interp(T,[c-.35,c-.02,c+1.0,c+1.7],[1,.12,.12,1])*np.where(T>c+1,1.22,1)
         if 'the beginning' in w: g*=np.interp(T,[c-1.8,c,c+1.0,c+1.8],[1,1.45,1.3,1])

@@ -45,8 +45,16 @@ out=[];pos=0.;T=[None]*len(C)
 def put(a,gap):
     global pos;t=pos;out.append(a);n=int(gap*SR);out.append(np.zeros(n,'float32'));pos+=(len(a)+n)/SR;return t
 out.append(np.zeros(int(.12*SR),'float32'));pos=.12
-q=load('q');tq=put(q,0);tC=max(4.0,pos+1.9);put(np.zeros(0,'float32'),tC-pos+.02)
-a=load('country');tc=tC;put(np.zeros(0,'float32'),.34);put(a,.28);b=load('city');ty=put(b,.0);gray=pos+.05;first=pos+.75;put(np.zeros(0,'float32'),first-pos)
+hk={}
+if 'hook' in d: # new opening: the scariest line first, then a short globe (its question and the city are only written, not spoken)
+    a=squeeze(load('hook'),.2);ws=[];ow=[]
+    for k,t in enumerate(d['hook']):
+        for w in t.replace('-',' ').split():ws.append(w);ow.append(k)
+    st,sc=align(a,ws);t0=put(a,.14);H=[0.]+[t0+(st[ow.index(k)] or 0)-.035 for k in range(1,len(d['hook']))];g0=pos;put(np.zeros(0,'float32'),1.1)
+    tc=pos;put(np.zeros(0,'float32'),.2);put(load('country'),.0);ty=tc+.5;gray=max(pos+.03,tc+.95);first=gray+.4;put(np.zeros(0,'float32'),first-pos);hk={'g0':round(g0,3),'hook':[round(float(x),3) for x in H]};print(V,'hook score %.2f'%sc,H,'globe %.2f reveal %.2f story %.2f'%(g0,tc,first))
+else:
+  q=load('q');tq=put(q,0);tC=max(4.0,pos+1.9);put(np.zeros(0,'float32'),tC-pos+.02)
+  a=load('country');tc=tC;put(np.zeros(0,'float32'),.34);put(a,.28);b=load('city');ty=put(b,.0);gray=pos+.05;first=pos+.75;put(np.zeros(0,'float32'),first-pos)
 for i,s in enumerate(d['seg']):
     a=squeeze(load(f'{i:02d}'));ws=[];ow=[]
     for k in s:
@@ -57,4 +65,4 @@ for i,s in enumerate(d['seg']):
     T[s[0]]=t0-.0;last=C[s[-1]]['t'];nxt=C[d['seg'][i+1][0]]['t'] if i+1<len(d['seg']) else ''
     gap=.24+(.22 if re.match(r'And the creep|Years go|See for',nxt) else 0)+(.18 if 'creepiest' in last or 'beginning' in last else 0);put(a,gap if nxt else 1.15);print(V,i,'score %.2f'%sc,'%.2f'%t0,' '.join('%.2f'%T[k] for k in s))
 for k in range(1,len(T)):T[k]=max(T[k],T[k-1]+.18)
-sf.write(f'{R}/out/{V}.narr.wav',np.concatenate(out),SR);json.dump({'chunks':[round(float(t),3) for t in T],'texts':[c['t'] for c in C],'end':round(pos,3),'intro':{'tC':round(tc,3),'tCity':round(ty,3),'tGray':round(gray,3)}},open(f'{R}/out/{V}.words.json','w'));print(V,'end %.1f'%pos)
+sf.write(f'{R}/out/{V}.narr.wav',np.concatenate(out),SR);json.dump({'chunks':[round(float(t),3) for t in T],'texts':[c['t'] for c in C],'end':round(pos,3),'intro':{'tC':round(tc,3),'tCity':round(ty,3),'tGray':round(gray,3),**hk}},open(f'{R}/out/{V}.words.json','w'));print(V,'end %.1f'%pos)

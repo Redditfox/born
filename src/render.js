@@ -11,10 +11,12 @@ const TL=timeline();
 function drawScene(g,s,T){const lt=Math.max(0,T-s.t),B=Math.floor(T*10),qt=Math.floor(lt*10)/10,u=Math.min(1,qt/s.d),cu=Math.min(1,lt/s.d);
   const z0=s.o.z0??1.0,z1=s.o.z1??1.055,pop=.035*Math.exp(-lt*14),z=(z0+(z1-z0)*cu)*(1+pop),cx=s.o.cx??540,cy=s.o.cy??860,sh=s.o.shake?s.o.shake*Math.exp(-lt*2.2):0;
   g.save();g.translate(cx+K.noise(T*14,5)*sh,cy+K.noise(T*14,8)*sh);g.scale(z*(1+sh/900),z*(1+sh/900));g.translate(-cx,-cy);K.begin(g,B,s.i+1);try{s.fn(qt,s.d,u)}catch(e){console.error('scene',s.i,TL.ch[s.i].text,e.message);throw e}g.restore();L.post(g,B)}
+const HK=(TL.intro.hook||[]).map((t,k,a)=>({t,d:(a[k+1]??TL.intro.g0)-t,i:900+k,text:v.hook[k][0],fn:v.hook[k][1],o:v.hook[k][2]||v.hook[k][1].o||{}})),G0=TL.intro.g0||0,GM={...TL.intro,tC:TL.intro.tC-G0,tCity:TL.intro.tCity-G0,tGray:TL.intro.tGray-G0,...(G0&&{turns:520})};
 function frame(g,T){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,W,H);const first=TL.sc[0].t;
-  K.begin(g,0,0);if(T<first-.28)return L.globe(g,T,TL.intro);
+  if(T<G0){let s=HK[0];for(const q of HK)if(q.t<=T+1e-6)s=q;if(T<.1&&v.meta.cover){s=HK[v.meta.ci||0];drawScene(g,{...s,o:{...s.o,shake:0}},s.t+.5);return L.cover(g,v.meta)}drawScene(g,s,T);return L.caption(g,s.text,T-s.t)} // the first 3 frames are the cover picture
+  K.begin(g,0,0);if(T<first-.28)return L.globe(g,T-G0,GM);
   let s=TL.sc[0];for(const q of TL.sc)if(q.t<=T+1e-6)s=q;drawScene(g,s,T);
-  if(T<first){g.save();if(!frame.gc)frame.gc=createCanvas(W,H);const c=frame.gc.getContext('2d');K.begin(c,0,0);L.globe(c,T,TL.intro);g.globalAlpha=(first-T)/.28;g.drawImage(frame.gc,0,0);g.restore();return}
+  if(T<first){g.save();if(!frame.gc)frame.gc=createCanvas(W,H);const c=frame.gc.getContext('2d');K.begin(c,0,0);L.globe(c,T-G0,GM);g.globalAlpha=(first-T)/.28;g.drawImage(frame.gc,0,0);g.restore();return}
   let c=null;for(const q of TL.ch)if(q.t<=T+1e-6)c=q;if(c&&T<TL.end-.1)L.caption(g,c.text,T-c.t)}
 module.exports={TL,frame};
 if(require.main===module)(async()=>{const c=createCanvas(W,H),g=c.getContext('2d');

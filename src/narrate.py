@@ -8,7 +8,7 @@ lib=lambda t:f"{LD}/{hashlib.sha1(t.encode()).hexdigest()[:12]}.flac"
 todo=[]
 for V in VS:
     d=json.load(open(f'{R}/out/{V}.txt.json'));C=d['chunks'];od=f'{R}/out/{V}.segs';os.makedirs(od,exist_ok=True)
-    for name,t in [('q',FIX[0]),('country',d['country']),('city',d['city'])]+[(f'{i:02d}',' '.join(C[j]['s'] for j in s)) for i,s in enumerate(d['seg'])]:
+    for name,t in [('q',FIX[0]),('country',d['country']),('city',d['city'])]+([('hook',' '.join(d['hook']))] if 'hook' in d else [])+[(f'{i:02d}',' '.join(C[j]['s'] for j in s)) for i,s in enumerate(d['seg'])]:
         f=f'{od}/{name}.wav'
         if os.path.exists(f): continue
         if os.path.exists(lib(t)):

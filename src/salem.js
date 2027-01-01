@@ -9,11 +9,11 @@ const scream=(t,d,u)=>{BG.nightroom(t);const k=Math.sin(t*22)*8;close(310+k,860,
 const point=(w)=>(t,d,u)=>{face(w,{bg:'room',y:620,s:2,wide:.5,brow:.8})(t,d,u);for(const [s,g] of [[0,g1],[1,g2]])armTo(mix(s?1100:-20,s?920:160,out(u*3)),1380,1.7,s?-.75:.75,'open',{skin:g.skin,sleeve:g.c.f,...(s?{}:{flip:1})})};
 const apples=(t,u)=>{for(let i=0;i<7;i++)at(-190+(i%4)*126+(i>3?60:0),-60-Math.floor(i/4)*90,1,0,()=>{shape(ell(0,0,70,66,16),{f:'#8a2f24',lw:11,sh:40});line([[0,-60],[10,-92]],10)});shape(pl(-310,-20,310,-20,230,250,-230,250),{f:'#8a6a3c',lw:13,sh:80});for(let i=0;i<3;i++)line([[-296+i*20,50+i*62],[296-i*20,50+i*62]],8,'#5b4124')};
 const tree=(t,o={})=>{(o.bg||BG.dusk)(t);shape(sm(-60,1500,300,1320,760,1300,1140,1440,1140,2000,-60,2000),{f:'#2f2a1e',lw:12});tube([[540,1420],[520,1000],[560,620]],[90,64,40],{f:'#3a2c20',lw:12});for(const [a,b,c,d] of [[530,1000,240,760],[545,860,860,640],[555,700,380,480],[560,640,720,430],[330,830,210,640],[740,720,920,560]])tube([[a,b],[(a+c)/2,(b+d)/2+20],[c,d]],[34,24,12],{f:'#3a2c20',lw:9});if(o.gl)glow(540,900,800,N,o.gl)};
-const bars=(w,o={})=>(t,d,u)=>{bg('#33332c','#0d0d0a');for(let r=0;r<9;r++)for(let i=0;i<5;i++)box(-110+i*270+(r%2)*130,r*205-20,258,194,{f:mc('#4b4a40','#3a392f',rnd(i,r)),lw:7,sh:16});L.ground(1480,'#3a3628',{c2:'#12110c'});glow(540,1200,440,'#e8cf7a',.16);if(w)person(o.x||540,1640,o.h||420,w);if(o.ch)for(const s of [-1,1])for(let i=0;i<7;i++)shape(ell(540+s*(90+i*48),1600+Math.sin(i)*14,32,18,12),{lw:10});for(let i=0;i<7;i++)box(50+i*160,-20,34,2000,{f:'#23231f',lw:10})};
+const bars=(w,o={})=>(t,d,u)=>{bg('#33332c','#0d0d0a');for(let r=0;r<9;r++)for(let i=0;i<5;i++)box(-110+i*270+(r%2)*130,r*205-20,258,194,{f:mc('#4b4a40','#3a392f',rnd(i,r)),lw:7,sh:16});L.ground(1480,'#3a3628',{c2:'#12110c'});glow(540,1200,440,'#e8cf7a',.16);if(w)person(o.x||540,1640,o.h||420,w);if(o.ch)for(const s of [-1,1])for(let i=0;i<7;i++)shape(ell(540+s*(90+i*48),1600+Math.sin(i)*14,32,18,12),{lw:10});for(let i=0;i<7;i++)if(i!==o.skip)box(50+i*160,-20,34,2000,{f:'#23231f',lw:10})};
 const pages=(a)=>(t,u)=>{TH.paper({text:a});};
 const klass=(t,d,u)=>{L.room('#8a9a92','#6b5d44');box(140,260,800,440,{f:'#2f4a3c',lw:14});const g=K.g;g.textAlign='center';g.fillStyle='#d8dccb';g.font='120px Hand';g.fillText('WHO IS SHE?',540,520);for(let r=0;r<2;r++)for(let i=0;i<4;i++)person(170+i*250+r*50-25,1330+r*330,520,{...[sib,g1,g2,child][(i+r)%4],hair:['short','braids','wave','mess'][(i+r)%4],c:{f:['#8a4a3c','#4a6a8a','#a98a3c','#5a7a5a'][(i+r*2)%4]},back:1,...(i===2&&r===0?{pose:{armR:[2.8,3],armL:[-.1,0]}}:{})})};
 exports.cast=C;exports.props={house,salem,under,scream,point,apples,tree,bars,klass};
-exports.meta={country:'USA',city:'Salem, Massachusetts',geo:'United States of America',lon:-70.9,lat:42.52,music:'box',say:{"It's 1692,":"It's sixteen ninety-two,",'In 2022,':'In twenty twenty-two,'}};
+exports.meta={cover:['Jailed for','witchcraft at 4'],country:'USA',city:'Salem, Massachusetts',geo:'United States of America',lon:-70.9,lat:42.52,music:'box',say:{"It's 1692,":"It's sixteen ninety-two,",'In 2022,':'In twenty twenty-two,'}};
 exports.shots=[
 ["You're eight,",face(kid,{bg:'room'})],
 ["and your mom asks you",asks(mom,kid)],
@@ -64,4 +64,8 @@ exports.shots=[
 ["the last Salem witch",t=>{BG.dusk(t);glow(540,1000,620,'#e8cf7a',.3);person(540,1620,1000,{...nb,back:1})}],
 ["was finally innocent.",t=>{BG.day(t);glow(540,900,700,'#ffe9a0',.35);person(540,1620,1000,{...nb})}],
 ...search('last Salem witch'),
+];
+exports.hook=[
+["They put a four-year-old in chains",(t,d,u)=>{bars({...kid,hair:'bob',c:{f:'#7a745c'},look:[0,-.3],wide:1},{h:760,x:546,skip:3})(t,d,u);glow(546,1200,520,'#e8cf7a',.16)},{z0:1.05,z1:1.25,cx:546,cy:1150,shake:16}],
+["for being a witch.",face({...kid,hair:'bob',c:{f:'#7a745c'}},{bg:'dark',wide:1,veins:1,gl:.45}),{shake:12}],
 ];

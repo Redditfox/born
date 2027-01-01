@@ -14,7 +14,7 @@ const cols=(o={})=>(t,d,u)=>{if(o.sea){bg('#2f6a7c','#0f2a34')}else{bg('#7fa0a8'
 const shell=(t,u)=>{for(let i=0;i<5;i++)at(-240+i*120,(i%2)*130-60,1,.3*(i-2),()=>{shape(sm(-40,-110,0,-140,40,-110,54,20,0,120,-54,20),{f:'#6b4a34',lw:12,sh:40});for(let q=0;q<4;q++)line(sm(-40,-70+q*44,0,-56+q*44,40,-70+q*44),6)})};
 const smell=(t,d,u)=>{bg('#8a8a72','#c9c08a');shape(sm(-60,1180,300,1120,760,1130,1140,1190,1140,2000,-60,2000),{f:'#b5ac7c',lw:12});for(let i=0;i<4;i++){const x=180+i*240;shape(ell(x,1360+(i%2)*190,84,30,14),{f:'#3a3620',lw:10});shape(ell(x,1360+(i%2)*190,110,44,16),{lw:5});L.puffs(x,1150+(i%2)*190,120,380,5,t+i,'#dcd8a0',{r:.7})}};
 exports.cast=C;exports.props={pic,wallp,crack,hill,harbor,cutv,cols,smell,shell};
-exports.meta={country:'ITALY',city:'Pozzuoli',geo:'Italy',z:2.1,lon:14.12,lat:40.82,music:'cello',say:{'Pozzuoli.':'Pot-swoh-lee.',"It's 1983.":"It's nineteen eighty-three.",'Campi Flegrei.':'Campee Flegray.'}};
+exports.meta={ci:1,cover:['They live inside','a volcano'],country:'ITALY',city:'Pozzuoli',geo:'Italy',z:2.1,lon:14.12,lat:40.82,music:'cello',say:{'Pozzuoli.':'Pot-swoh-lee.',"It's 1983.":"It's nineteen eighty-three.",'Campi Flegrei.':'Campee Flegray.'}};
 exports.shots=[
 ["You're eight,",face(kid,{bg:'room'})],
 ["and your mom asks you",asks(mom,kid)],
@@ -65,4 +65,8 @@ exports.shots=[
 ["And half a million people",town2({night:1})],
 ["live there right now.",cutv({n:1,br:1}),{z1:1.15}],
 ...search('Campi Flegrei'),
+];
+exports.hook=[
+["Half a million people",town2({night:1}),{z0:1.05,z1:1.2,cy:1200,shake:14}],
+["live inside this volcano.",cutv({n:1,br:1}),{z0:1,z1:1.15,shake:16}],
 ];

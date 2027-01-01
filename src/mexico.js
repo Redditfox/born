@@ -17,7 +17,7 @@ const tower=(o={})=>(t,d,u)=>{bg('#3a2f22','#12100b');for(let i=0;i<30;i++)shape
 const dig=(t,d,u)=>{bg('#4b3d28','#1f180e');shape(ell(540,1250,470,330,24),{f:'#171009',lw:14});for(let i=0;i<3;i++)at(400+i*140,1290+(i%2)*60,.34,(i-1)*.3,()=>TH.skull());for(let i=0;i<2;i++){const k=Math.sin(t*5+i*2);person(150+i*780,1200,720,{...[dad,boss][i],hair:'cap',sc:'#c9a24a',pose:{armR:i?[-.2,-.1]:[.7+k*.2,1],armL:i?[-.7-k*.2,-1]:[-.2,-.1]}})}};
 const mud=(t,d,u)=>{bg('#8fa0a0','#d8c9a0');for(let i=0;i<5;i++)casa(110+i*218,1130+30*Math.sin(t*3+i*1.3)+u*60,.95,COL[i],Math.sin(t*3+i*1.3)*.09);shape([[-60,1100,1],...Array.from({length:9},(_,i)=>[i*140-20,1110+u*40+30*Math.sin(t*3+i*.9)]),[1140,1100,1],[1140,2000,1],[-60,2000,1]],{f:K.grad('#6b5030','#2a1c0e',0,1100,0,1920),lw:13})};
 exports.cast=C;exports.props={marble,tilt,roll,casa,calle,iglesia,aztec,layers,angel,tower,mud};
-exports.meta={country:'MEXICO',city:'Mexico City',geo:'Mexico',lon:-99.13,lat:19.43,music:'piano',say:{'In 2015,':'In twenty fifteen,'}};
+exports.meta={cover:['This city','is sinking'],country:'MEXICO',city:'Mexico City',geo:'Mexico',lon:-99.13,lat:19.43,music:'piano',say:{'In 2015,':'In twenty fifteen,'}};
 exports.shots=[
 ["You're eight,",face(kid,{bg:'room'})],
 ["and your mom asks you",asks(mom,kid)],
@@ -69,4 +69,8 @@ exports.shots=[
 ["the whole time.",tower({gl:.5}),{z0:1.2,z1:1.4}],
 ["Right under the street.",(t,d,u)=>{layers(1)(t,d,u);fill(pl(-60,570,1140,570,1140,2000,-60,2000),'#33281a');for(let r=0;r<6;r++)for(let i=0;i<5;i++)at(300+i*120+(r%2)*30,880+r*150,.27,0,()=>TH.skull());glow(540,1250,620,N,.45)}],
 ...search('Mexico City skull tower'),
+];
+exports.hook=[
+["This city is sinking.",(t,d,u)=>{calle({k:1.9,bg:()=>{bg('#3a2f33','#a9684a')}})(t,d,u);shape([[-60,1330-u*170,1],...Array.from({length:9},(_,i)=>[i*140-20,1330-u*170+22*Math.sin(t*3+i)]),[1140,1330-u*170,1],[1140,2000,1],[-60,2000,1]],{f:K.grad('#6b5030','#1f1409',0,1150,0,1920),lw:13})},{z0:1.05,z1:1.2,cy:1200,shake:18}],
+["And something is under it.",(t,d,u)=>{layers(1)(t,d,u);fill(pl(-60,570,1140,570,1140,2000,-60,2000),'#2b2115');glow(540,1350,300+500*u,N,.6);for(const s of [-1,1])at(540+s*120,1280,1,0,()=>{glow(0,0,130,N,.9);dot(0,0,34,'#d8ffc0')})},{z0:1,z1:1.15,shake:10}],
 ];
